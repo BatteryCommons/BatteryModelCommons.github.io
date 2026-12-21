@@ -80,7 +80,7 @@ def build_site(source=ROOT / "BatteryModelCommons", output=ROOT / "_site"):
             for script in (output / directory).rglob("*.js"):
                 script.write_text(rewrite_routes(script.read_text(encoding="utf-8-sig"), routes), encoding="utf-8")
         # Preserve previously published direct asset and registry download URLs.
-        shutil.copytree(output / directory, output / "BatteryDataCommons" / directory)
+        shutil.copytree(output / directory, output / "BatteryModelCommons" / directory)
     for page in pages:
         route = routes[page.name]
         destination = output / route.strip("/") / "index.html"
@@ -100,7 +100,7 @@ def build_site(source=ROOT / "BatteryModelCommons", output=ROOT / "_site"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=ROOT / "BatteryDataCommons")
+    parser.add_argument("--source", type=Path, default=ROOT / "BatteryModelCommons")
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     args = parser.parse_args()
     build_site(args.source, args.output)

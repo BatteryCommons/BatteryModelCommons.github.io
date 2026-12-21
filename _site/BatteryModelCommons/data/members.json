@@ -1,0 +1,33 @@
+{
+    "team": [
+        {
+            "name": "Marwan Hassini",
+            "email": "marwan.hassini@univ-eiffel.fr",
+            "linkedin": "https://www.linkedin.com/in/marwanhassini/",
+            "role": "Researcher",
+            "institution": "Université Gustave Eiffel",
+            "country": "France",
+            "email": "marwan.hassini@univ-eiffel.fr"
+        },
+        {
+            "name": "",
+            "linkedin": "",
+            "role": "",
+            "institution": "",
+            "country": ""
+        },
+    ],
+    "institutions": [
+        {
+            "name": "Université Gustave Eiffel",
+            "url": "https://www.univ-gustave-eiffel.fr/",
+            "country": "France"
+        },
+     ],
+    "acknowledgements": [
+        {
+            "organization": "Centre National de la Recherche Scientifique (CNRS)",
+            "type": "funding"
+        }
+    ]
+}
