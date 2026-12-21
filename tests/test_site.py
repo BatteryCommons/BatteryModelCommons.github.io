@@ -52,10 +52,10 @@ class SiteTests(unittest.TestCase):
                     page = output / route.strip("/") / "index.html"
                     self.assertIn(generation, page.read_text())
                     self.assertIn('href="/find-model/"', page.read_text())
-                    self.assertTrue((output / "BatteryDataCommons" / name).exists())
+                    self.assertTrue((output / "BatteryModelCommons" / name).exists())
                 self.assertIn('`/dataset/?id=${id}`', (output / "js/ui.js").read_text())
                 self.assertEqual((output / "releases/registry.xlsx").read_bytes(), b"unchanged workbook bytes")
-                self.assertEqual((output / "BatteryDataCommons/releases/registry.xlsx").read_bytes(), b"unchanged workbook bytes")
+                self.assertEqual((output / "BatteryModelCommons/releases/registry.xlsx").read_bytes(), b"unchanged workbook bytes")
 
 
 if __name__ == "__main__":
