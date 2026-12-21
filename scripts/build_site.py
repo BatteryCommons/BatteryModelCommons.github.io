@@ -28,9 +28,9 @@ def rewrite_routes(text, routes):
     Queries, fragments and template expressions after the filename stay intact.
     """
     names = "|".join(re.escape(name) for name in routes)
-    host = r"https?://(?:www\.)?batterydatacommons\.org"
+    host = r"https?://(?:www\.)?batterymodelcommons\.github\.io"
     legacy_host = rf"(?:{host}|https?://batterycommons\.github\.io)"
-    prefix = rf"(?:(?:{legacy_host})?/BatteryDataCommons/|(?:{host})?/|\./)?"
+    prefix = rf"(?:(?:{legacy_host})?/BatterModelCommons/|(?:{host})?/|\./)?"
     pattern = re.compile(rf"(?P<quote>[\"'`]){prefix}(?P<page>{names})(?=[?#\"'`])")
     return pattern.sub(lambda match: match["quote"] + routes[match["page"]], text)
 
@@ -53,14 +53,14 @@ def redirect_page(route):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Battery Data Commons</title>
+<title>Battery Model Commons</title>
 <script>window.location.replace({json.dumps(route)} + window.location.search + window.location.hash);</script>
 <noscript><meta http-equiv="refresh" content="0;url={target}"></noscript>
-</head><body><a href="{target}">Continue to Battery Data Commons</a></body></html>
+</head><body><a href="{target}">Continue to Battery Model Commons</a></body></html>
 '''
 
 
-def build_site(source=ROOT / "BatteryDataCommons", output=ROOT / "_site"):
+def build_site(source=ROOT / "BatteryModelCommons", output=ROOT / "_site"):
     source, output = Path(source).resolve(), Path(output).resolve()
     pages = sorted(source.glob("*.html"))
     names = {p.name for p in pages}
