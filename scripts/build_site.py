@@ -28,9 +28,16 @@ def rewrite_routes(text, routes):
     Queries, fragments and template expressions after the filename stay intact.
     """
     names = "|".join(re.escape(name) for name in routes)
-    host = r"https?://(?:www\.)?batterymodelcommons\.github\.io"
-    legacy_host = rf"(?:{host}|https?://batterycommons\.github\.io)"
-    prefix = rf"(?:(?:{legacy_host})?/BatterModelCommons/|(?:{host})?/|\./)?"
+    hosts = (
+        r"batterymodelcommons\.github\.io"
+        r"|batterycommons\.github\.io"
+        r"|batterydatacommons\.org"
+    )
+    legacy_repositories = r"Battery(?:Data|Model)Commons"
+    prefix = (
+        rf"(?:https?://(?:www\.)?(?:{hosts})"
+        rf"(?:/{legacy_repositories})?/|/{legacy_repositories}/|/|\./)?"
+    )
     pattern = re.compile(rf"(?P<quote>[\"'`]){prefix}(?P<page>{names})(?=[?#\"'`])")
     return pattern.sub(lambda match: match["quote"] + routes[match["page"]], text)
 
