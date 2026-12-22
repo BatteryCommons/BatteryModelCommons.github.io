@@ -1,4 +1,4 @@
 [submodule "BatteryModelCommons"]
 	path = BatteryModelCommons
-	url = https://github.com/HassiniMarwan/BatteryModelCommons.github.io
+	url = https://github.com/BatteryCommons/BatteryModelCommons.git
 
