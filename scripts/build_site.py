@@ -30,8 +30,6 @@ def rewrite_routes(text, routes):
     names = "|".join(re.escape(name) for name in routes)
     hosts = (
         r"batterymodelcommons\.github\.io"
-        r"|batterycommons\.github\.io"
-        r"|batterydatacommons\.org"
     )
     legacy_repositories = r"Battery(?:Data|Model)Commons"
     prefix = (
